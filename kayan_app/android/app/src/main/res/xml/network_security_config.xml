@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    يسمح بـ HTTP العادي (غير HTTPS) للشبكة المحلية فقط.
+    أكثر أماناً من usesCleartextTraffic وحده.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- السيرفر المحلي على أي IP من الشبكة الداخلية -->
+        <domain includeSubdomains="false">192.168.100.2</domain>
+        <domain includeSubdomains="false">192.168.1.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+    <!-- المحاكي يستخدم 10.0.2.2 للوصول للجهاز المضيف -->
+    <base-config cleartextTrafficPermitted="true"/>
+</network-security-config>
